@@ -3,10 +3,12 @@ import { useAuth } from './auth.jsx'
 import { EventosProvider, useEventos } from './events.jsx'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Predict from './pages/Predict.jsx'
 import Admin from './pages/Admin.jsx'
 
 const PAGINAS = [
   { id: 'dashboard', texto: 'Demanda por distrito', Comp: Dashboard },
+  { id: 'predict', texto: 'Simulador', Comp: Predict },
   { id: 'admin', texto: 'Administración', Comp: Admin, soloAdmin: true },
 ]
 
