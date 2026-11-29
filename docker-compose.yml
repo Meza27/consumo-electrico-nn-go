@@ -91,6 +91,16 @@ services:
       node2: { condition: service_started }
       node3: { condition: service_started }
 
+  # Interfaz web (SPA de React). nginx sirve la página y reenvía /api y /ws a la API,
+  # así que el navegador solo habla con un origen: http://localhost:3000
+  web:
+    build: ./web
+    image: consumo-nn-web:tb2
+    restart: unless-stopped
+    ports: ["3000:80"]
+    networks: [cluster]
+    depends_on: { api: { condition: service_started } }
+
 networks:
   cluster:
     name: cluster-ml
